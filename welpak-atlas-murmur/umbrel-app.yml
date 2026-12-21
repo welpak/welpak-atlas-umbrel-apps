@@ -4,8 +4,7 @@ storage:
   dataRoot: data
 category: ai
 name: Atlas Murmur
-icon: https://getumbrel.github.io/umbrel-apps-gallery/murmur/icon.svg
-version: "0.15.3"
+version: "0.23.0"
 tagline: Murmur for Atlas, Brad Welsh's PA
 description: >-
   Murmur is a calm, beautiful home for your Hermes agents. Open it on your phone or computer and just talk. Murmur comes with Hermes built in, so there's nothing else to install.
@@ -34,22 +33,25 @@ description: >-
 
     - **Connect your apps** - Give an agent Notion, Linear, Todoist and more in a tap, or let it manage your Umbrel itself.
 
-    - **WhatsApp and Telegram** - Scan a code to text your agents from WhatsApp, or set up Telegram in a minute.
+    - **WhatsApp, Telegram and Matrix** - Scan a code to text your agents from WhatsApp, or set up Telegram or Matrix in a few steps.
 
-    - **Routines and memory** - Schedule a morning briefing, and see what each agent remembers.
+    - **Routines, memory and skills** - Schedule a morning briefing, see what each agent remembers, and teach it new skills.
 
-    - **More than one Hermes** - Add a Hermes running on another computer and switch between them in a tap.
+    - **More than one Hermes** - Add a Hermes running on another computer, and every agent sits in one list, with nothing to switch.
 
 
   Call your agents to talk out loud, with voices on your Umbrel, on your ChatGPT plan, or from OpenAI or ElevenLabs. Calls need a secure connection, so Murmur reopens itself over https when you start. Reading replies aloud works everywhere.
 releaseNotes: >-
-  Murmur now comes with Hermes 0.23.4. Your agents, chats, memories and settings carry over as they are.
+  Murmur for iPhone and Android is now in the App Store and Google Play, and the iPhone app brings your agent to Apple Watch.
 
 
-  When your agent signs in to a site with a password you saved, it now fills in your username as well as the password.
+  You can now call your main agent in one press: from the Action button, Siri or Spotlight on iPhone, or your Home screen on Android.
 
 
-  A routine with nothing new to tell you stays quiet, even when the agent's "nothing to report" comes out garbled.
+  Local models now run on the graphics card with NVIDIA GTX 16 and RTX 20 cards.
+
+
+  This update also moves the built-in Hermes to 1.0.8, keeps Allow and Deny working on your phone's lock screen with newer Hermes versions, and brings security hardening and many smaller fixes.
 developer: Umbrel
 website: https://umbrel.com
 dependencies: []

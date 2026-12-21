@@ -10,20 +10,27 @@ services:
       PROXY_AUTH_WHITELIST: "/manifest.webmanifest,/favicon.svg,/icon.svg,/icon-192.png,/icon-512.png,/icon-maskable-512.png,/apple-touch-icon.png"
 
   web:
-    image: ghcr.io/getumbrel/murmur:v0.15.3@sha256:90f1fea5efa2e788ea8b5a1577e1af1ab2909031bb9074ea395a91c400d1218e
+    image: ghcr.io/getumbrel/murmur:v0.23.0@sha256:aa70ef7caa2df569b9c73d71ef4dbf05b53884aab506078f16532551e46e8db1
     user: "1000:1000"
     init: true
     restart: unless-stopped
     volumes:
       - ${APP_DATA_DIR}/data/murmur:/data
     environment:
+      # The version the App Store installed, including updates to the package alone.
+      MURMUR_UMBREL_VERSION: ${APP_VERSION}
       # The Hermes that comes with Murmur (below), and how Murmur signs in to it.
       MURMUR_BUILTIN_HERMES_URL: "http://welpak-atlas-murmur_hermes_1:9119"
       MURMUR_BUILTIN_HERMES_USERNAME: "murmur"
       MURMUR_BUILTIN_HERMES_PASSWORD: ${APP_WELPAK_ATLAS_MURMUR_HERMES_PASSWORD}
       # The Hermes Agent app, if it's installed: offered on first run instead,
-      # with the agents and chats already in it.
-      MURMUR_FIND_HERMES: "Atlas Hermes=http://welpak-atlas-hermes_web_1:18789"
+      # with the agents and chats already in it. At its Webapp, or at its
+      # dashboard while it's an older version without one.
+      MURMUR_FIND_HERMES: "Atlas Hermes=http://welpak-atlas-hermes_web_1:9120,Atlas Hermes=http://welpak-atlas-hermes_web_1:18789"
+      # The key the Hermes Agent app's Webapp lets Murmur in with (exports.sh).
+      # Murmur sends it to that one address only.
+      MURMUR_HERMES_KEY_URL: "http://welpak-atlas-hermes_web_1:9120"
+      MURMUR_HERMES_KEY: ${APP_WELPAK_ATLAS_HERMES_WEBAPP_KEY}
       # Umbrel's login sits in front of Murmur, so it answers to whatever name
       # or address the Umbrel is reached by (umbrel.local, an IP, a custom domain).
       MURMUR_ALLOWED_HOSTS: "*"
@@ -32,7 +39,7 @@ services:
   # gated by a username and password only Murmur knows. Its data (and the API
   # keys in its .env) has its own folder, which Murmur's container can't see.
   hermes:
-    image: ghcr.io/getumbrel/hermes-agent-umbrel:v0.23.4@sha256:17a01ade6e52b35cd5291d058afe3c24e3346a03bba11240ffe63e58e561fec9
+    image: ghcr.io/getumbrel/hermes-agent-umbrel:v1.0.8-1@sha256:cb3eb6308d786af5d1eac37d377d9ae3a73f06524ae973be823b8efa46ca6ec0
     restart: unless-stopped
     stop_grace_period: 1m
     volumes:

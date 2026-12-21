@@ -3,10 +3,9 @@ id: welpak-atlas-opencode
 storage:
   dataRoot: data
 name: Atlas OpenCode
-icon: https://getumbrel.github.io/umbrel-apps-gallery/opencode/icon.svg
 tagline: The open source AI coding agent
 category: ai
-version: "1.19.6"
+version: "2.6.6"
 port: 4196
 description: >-
   OpenCode is an open source AI coding agent designed to enhance your development
@@ -31,21 +30,29 @@ website: https://opencode.ai/
 repo: https://github.com/anomalyco/opencode
 support: https://github.com/anomalyco/opencode/issues
 gallery:
-  - 1.jpg
-  - 2.jpg
-  - 3.jpg
-  - 4.jpg
-releaseNotes: >-
-  ⚠️ Session sharing has been discontinued. Existing share links, session-sharing commands, and importing sessions from share URLs are no longer supported.
+  - 1.webp
+  - 2.webp
+  - 3.webp
+  - 4.webp
+releaseNotes: |-
+  Back up OpenCode before updating. If you're coming from a version earlier than 2.6, set a timeout for any code automations that relied on the old 30-second limit.
 
+  Upgrading from OpenCode 1? Use your login details from umbrelOS, update your plugins and check your models, agents and MCP servers. By default, OpenCode 2 can read and edit files outside your project folder without asking.
 
-  Sessions with many images now replace older images with placeholders when image history exceeds 25 MiB, preventing oversized requests. Requests rejected as too large now trigger compaction and a retry instead of failing the turn.
+  What's new:
 
+  - Choose which keys send a prompt and which start a new line in Settings → Shortcuts → Prompt.
+  - Collapse pinned chats and projects in the sidebar, or right-click a project to manage several chats at once.
+  - Try experimental GUI plugins in the web app.
+  - Scroll through the Media panel without switching pages.
+  - Fixed project icon uploads and blurry bold text in the web app.
 
-  Full release notes can be found at https://github.com/anomalyco/opencode/releases/tag/v1.19.6
+  Full release notes can be found at https://github.com/anomalyco/opencode/releases/tag/v2.6.6
+
 dependencies: []
 submitter: Welpak (mirror of official Umbrel app)
 submission: https://github.com/getumbrel/umbrel-apps/pull/4718
 path: ""
-defaultUsername: ""
+defaultUsername: "opencode"
 defaultPassword: ""
+deterministicPassword: true

@@ -7,11 +7,12 @@ services:
       APP_PORT: 4096
 
   app:
-    image: ghcr.io/anomalyco/opencode:1.19.6@sha256:de0dcdfb45b47080f9c01770cdd1c7af514cc2fb3dcd6cc3253b792fadb92dfa
+    image: ghcr.io/anomalyco/opencode:2.6.6@sha256:26b99bad81464381a53abfc5abc4e958432b6e28479a7fd8bf916099cd303263
     command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
     restart: unless-stopped
     user: "1000:1000"
     environment:
       HOME: /home/opencode
+      OPENCODE_PASSWORD: ${APP_PASSWORD}
     volumes:
       - ${APP_DATA_DIR}/data/opencode:/home/opencode/
