@@ -26,7 +26,7 @@ services:
       # The Hermes Agent app, if it's installed: offered on first run instead,
       # with the agents and chats already in it. At its Webapp, or at its
       # dashboard while it's an older version without one.
-      MURMUR_FIND_HERMES: "Atlas Hermes=http://welpak-atlas-hermes_app_1:9120,Atlas Hermes=http://welpak-atlas-hermes_web_1:18789"
+      MURMUR_FIND_HERMES: "Atlas Hermes=http://welpak-atlas-hermes_web_1:9120,Atlas Hermes=http://welpak-atlas-hermes_web_1:18789"
       # The key the Hermes Agent app's Webapp lets Murmur in with (exports.sh).
       # Murmur sends it to that one address only.
       MURMUR_HERMES_KEY_URL: "http://welpak-atlas-hermes_web_1:9120"
