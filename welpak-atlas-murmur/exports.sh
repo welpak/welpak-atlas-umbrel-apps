@@ -6,4 +6,4 @@ export APP_WELPAK_ATLAS_MURMUR_HERMES_SECRET="$(derive_entropy "${app_entropy_id
 # The key the Hermes Agent app's Webapp lets Murmur in with. Its exports.sh derives the same value
 # from the same identifier, so Murmur has it without depending on that app. umbrelOS 1.x sources
 # every app's exports.sh for every app: both define this one name, to the same value.
-export APP_WELPAK_ATLAS_HERMES_WEBAPP_KEY="$(derive_entropy "app-welpak-atlas-hermes-seed-webapp-key")"
+export APP_WELPAK_ATLAS_HERMES_WEBAPP_KEY="$(derive_entropy "app-welpak-atlas-hermes-seed-webapp-key2")"
