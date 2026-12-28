@@ -1,6 +1,6 @@
 manifestVersion: 1
 id: welpak-atlas-opencode
-icon: https://raw.githubusercontent.com/welpak/welpak-atlas-umbrel-apps/main/icons/atlas-opencode-metallic-v1.png
+icon: https://raw.githubusercontent.com/welpak/welpak-atlas-umbrel-apps/main/icons/atlas-opencode-metallic-v2.png
 storage:
   dataRoot: data
 name: Atlas OpenCode
