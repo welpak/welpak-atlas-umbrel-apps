@@ -1,5 +1,6 @@
 manifestVersion: 1.1
 id: welpak-atlas-hermes
+icon: https://raw.githubusercontent.com/welpak/welpak-atlas-umbrel-apps/main/icons/atlas-hermes-metallic-v1.png
 storage:
   dataRoot: data
 category: ai
